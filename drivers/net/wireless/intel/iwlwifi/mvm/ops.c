@@ -2250,8 +2250,9 @@ static void iwl_op_mode_mvm_device_powered_off(struct iwl_op_mode *op_mode)
 
 	mutex_lock(&mvm->mutex);
 	clear_bit(IWL_MVM_STATUS_IN_D3, &mvm->status);
-	iwl_mvm_stop_device(mvm);
 	mvm->fast_resume = false;
+	set_bit(IWL_MVM_STATUS_HW_RESTART_REQUESTED, &mvm->status);
+	iwl_trans_start_hw(mvm->trans);
 	mutex_unlock(&mvm->mutex);
 }
 #else

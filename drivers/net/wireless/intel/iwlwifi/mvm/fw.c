@@ -2000,10 +2000,6 @@ int iwl_mvm_up(struct iwl_mvm *mvm)
 
 	iwl_mvm_rfi_send_config_cmd(mvm, NULL, false, true);
 
-	ret = iwl_mvm_power_update_device(mvm);
-	if (ret)
-		goto error;
-
 	/*
 	 * RTNL is not taken during Ct-kill, but we don't need to scan/Tx
 	 * anyway, so don't init MCC.
@@ -2083,6 +2079,10 @@ int iwl_mvm_up(struct iwl_mvm *mvm)
 #endif
 
 	iwl_mvm_mei_device_state(mvm, true);
+
+	ret = iwl_mvm_power_update_device(mvm);
+	if (ret)
+		goto error;
 
 	IWL_DEBUG_INFO(mvm, "RT uCode started.\n");
 	return 0;

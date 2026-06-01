@@ -1251,6 +1251,7 @@ static void iwl_mvm_restart_cleanup(struct iwl_mvm *mvm)
 	mvm->scan_status = 0;
 	mvm->ps_disabled = false;
 	mvm->rfkill_safe_init_done = false;
+	mvm->sf_state = SF_UNINIT;
 
 	/* just in case one was running */
 	iwl_mvm_cleanup_roc_te(mvm);
