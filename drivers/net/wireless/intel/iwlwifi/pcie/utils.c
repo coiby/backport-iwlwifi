@@ -99,6 +99,5 @@ err_read:
 	print_hex_dump(KERN_ERR, prefix, DUMP_PREFIX_OFFSET, 32, 4, buf, i, 0);
 	IWL_ERR(trans, "Read failed at 0x%X\n", i);
 out:
-	pcie_dbg_dumped_once = 1;
 	kfree(buf);
 }

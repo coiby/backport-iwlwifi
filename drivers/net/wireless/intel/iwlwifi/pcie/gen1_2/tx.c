@@ -2577,6 +2577,9 @@ static int iwl_trans_pcie_send_hcmd_sync(struct iwl_trans *trans,
 
 	IWL_DEBUG_INFO(trans, "Setting HCMD_ACTIVE for command %s\n", cmd_str);
 
+	if (iwl_cmd_opcode(cmd->id) == 0xd3 && iwl_cmd_groupid(cmd->id) == 1)
+		iwl_trans_pcie_dump_regs(trans, trans_pcie->pci_dev);
+
 	if (trans->mac_cfg->gen2)
 		cmd_idx = iwl_pcie_gen2_enqueue_hcmd(trans, cmd);
 	else
@@ -2597,6 +2600,7 @@ static int iwl_trans_pcie_send_hcmd_sync(struct iwl_trans *trans,
 	if (!ret) {
 		IWL_ERR(trans, "Error sending %s: time out after %dms.\n",
 			cmd_str, jiffies_to_msecs(HOST_COMPLETE_TIMEOUT));
+		iwl_trans_pcie_dump_regs(trans, trans_pcie->pci_dev);
 
 		IWL_ERR(trans, "Current CMD queue read_ptr %d write_ptr %d\n",
 			txq->read_ptr, txq->write_ptr);
